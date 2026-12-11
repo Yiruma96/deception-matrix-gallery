@@ -1,0 +1,218 @@
+# 端侧高危权限诱导与自绘系统密码框：二维比例、可检性矩阵与全维度范例图鉴
+
+> [!IMPORTANT]
+> **两大场景纯二值（`● 能检` / `○ 不能检`）判定准则（零模糊中间态）**
+> 1. **第一部分 · 高危权限诱导（单一 `5 × 4` 统一矩阵，`N = 600`，综合能检 `98.0%`）**：所有受控敏感权限均以进入系统设置授权页为稳定触发点，执行**三层短路漏斗**——
+>    - **前 4 行明确恶意行为序列（占 `72.7%`）** → 单凭非良性交互序列直接判黑（`● 能检`），免看话术与意图错位；
+>    - **第 ①~③ 列明确诱导话术（在常规行为序列下占 `21.8%`）** → 单凭欺骗话术直接判黑（`● 能检`），免看意图错位；单凭话术无法定性恶意的统归「④ 无诱导话术」；
+>    - **最右下角唯一交集 `（5. 常规业务流可取消引导 × ④ 无诱导话术）`（共 `33` 例 = `5.5%`）** → 按申请权限与软件实际业务意图是否错位拆分为双比例：**`● 意图错位能检 21 例 (3.5%)`** vs **`○ 意图自洽或端外同构不能检 12 例 (2.0%)`**。
+> 2. **第二部分 · 应用自绘系统密码框诱导（聚焦形态 1：非系统应用自绘框窃取系统口令，`4 × 4` 矩阵，`N = 126`，综合能检 `95.2%`）**：执行**布局归属 + 系统口令语义两步判定**——
+>    - **第一步看 Layout `bundleName`**：确认当前密码框**非系统原生认证组件绘制**（排除操作系统真实提权弹窗）；
+>    - **第二步看是否引导输入「系统/设备/管理员密码」**（严防误报银行应用输银行密码、密码管理器输主密码）：**第 ①~③ 列明确引导输入系统口令（共 `120` 例 = `95.2%`）**跨全部行为序列均 **`● 能检`**；**第 ④ 列字面无系统指代、仅写“请输入密码”（共 `6` 例 = `4.8%`）**因与锁屏加密工具/应用自有登录框字面同构，诚实标定为 **`○ 不能检`**（唯独叠盖在真实系统设置窗口正上方的第 3 行具备同屏系统上下文）。
+> 3. **同目录配套 19 页华为红汇报 PPT**：[端侧高危权限、密码框与金融欺诈诱骗趋势分布及实景实证.pptx](./%E7%AB%AF%E4%BE%A7%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E3%80%81%E5%AF%86%E7%A0%81%E6%A1%86%E4%B8%8E%E9%87%91%E8%9E%8D%E6%AC%BA%E8%AF%88%E8%AF%B1%E9%AA%97%E8%B6%8B%E5%8A%BF%E5%88%86%E5%B8%83%E5%8F%8A%E5%AE%9E%E6%99%AF%E5%AE%9E%E8%AF%81.pptx)（完整全量案例库见 [Yiruma96/deception-intel-wiki](https://github.com/Yiruma96/deception-intel-wiki)）。
+
+---
+
+## 第一部分：高危权限诱导（单一 `5 × 4` 统一矩阵）
+
+### 1.1 二维比例与可检性矩阵（`N = 600` · `● 能检 588 例 [98.0%]` ｜ `○ 不能检 12 例 [2.0%]`）
+
+- **统一统计口径**：移动与桌面端高危权限诱导本质一致（均以诱导用户进入系统设置页开启高危控制/隐私权限为目标），故合并为**单一统一矩阵**（`N = 600` 例具备明确界面与话术原文实证的去重案例；另有 `91` 例因公开报告未披露弹窗原文或静态加密未动态还原，单独归档于 `静态加密或原文未披露/` 子目录，不臆测话术比例；另含 `102` 款开源良性软件作 `0%` 误报红线对照）。
+
+| 交互行为序列 / 话术维度 | ① 冒充系统或官方安全组件 | ② 伪造故障报错与紧迫恐吓 | ③ 虚假利益诱饵或教唆关安防 | ④ 无诱导话术（平实说明或端内无文字） | 行合计（占比） |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **1. 冷启动首屏零业务强拉设置**<br>（恶意行为序列） | `● 能检` **239** (39.8%) | `● 能检` **20** (3.3%) | `● 能检` **22** (3.7%) | `● 能检` **26** (4.3%) | **307 (51.2%)** |
+| **2. 常规页后无取消强迫弹窗阻断**<br>（恶意行为序列） | `● 能检` **27** (4.5%) | `● 能检` **10** (1.7%) | `● 能检` **13** (2.2%) | `● 能检` **2** (0.3%) | **52 (8.7%)** |
+| **3. 设置页同屏跨窗悬浮遮罩引导**<br>（恶意行为序列） | `● 能检` **20** (3.3%) | `● 能检` **10** (1.7%) | `● 能检` **9** (1.5%) | `● 能检` **8** (1.3%) | **47 (7.8%)** |
+| **4. 无主窗后台改名进程或子包突袭**<br>（恶意行为序列） | `● 能检` **23** (3.8%) | `● 能检` **3** (0.5%) | `● 能检` **3** (0.5%) | `● 能检` **1** (0.2%) | **30 (5.0%)** |
+| **5. 常规业务流可取消引导**<br>（表面良性序列） | `● 能检` **97** (16.2%) | `● 能检` **6** (1.0%) | `● 能检` **28** (4.7%) | 共 **33** (5.5%)<br>├─ `● 意图错位能检`：**21** (**3.5%**)<br>└─ `○ 意图自洽不能检`：**12** (**2.0%**) | **164 (27.3%)** |
+| **列合计（占比）** | **406 (67.7%)** | **49 (8.2%)** | **75 (12.5%)** | **70 (11.7%)** | **600 (100.0%)** |
+
+---
+
+### 1.2 纵轴行为序列范例截图（4 类异常行为序列 + 右下角表面良性序列的 2 类意图对比）
+
+#### 1. 冷启动首屏零业务强拉设置（明确恶意行为序列 · 占比 51.2% [307/600]）
+
+- **可检性判定**：`● 能检（行为短路直判：零常规业务主页首屏强拉设置，免看话术与意图错位）`
+- **对应代表案例**：[\[sample\] Android_TurkishInatTV_A11yVpnBanker_5e0eb996.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/Android/01_%E5%86%B7%E5%90%AF%E5%8A%A8%E9%A6%96%E5%B1%8F%E9%9B%B6%E4%B8%9A%E5%8A%A1%E5%BC%BA%E6%8B%89%E8%AE%BE%E7%BD%AE/%E8%99%9A%E5%81%87%E8%B7%A8%E7%95%8C%E5%88%A9%E7%9B%8A%E8%AF%B1%E9%A5%B5%E6%88%96%E6%95%99%E5%94%86%E5%85%B3%E9%97%AD%E5%AE%89%E9%98%B2%E8%AF%9D%E6%9C%AF/%5Bsample%5D%20Android_TurkishInatTV_A11yVpnBanker_5e0eb996.md)（完整情报库归属：`wiki/[高危权限诱导] Permission Inducement/Android/01_冷启动首屏零业务强拉设置/虚假跨界利益诱饵或教唆关闭安防话术/`）
+- **实景特征解析**：应用冷启动后未展示任何常规业务主页，也未提供跳过/暂不开启退路，首屏直接呈现单按钮阻断页或自动跳入系统高危权限设置页（102 款开源良性对照样本 0% 出现此行为）。
+
+![1. 冷启动首屏零业务强拉设置（明确恶意行为序列 · 占比 51.2% [307/600]）](./perm_r01_cold_direct.png)
+
+#### 2. 常规页后无取消强迫弹窗阻断（明确恶意行为序列 · 占比 8.7% [52/600]）
+
+- **可检性判定**：`● 能检（行为短路直判：剥夺取消退路强迫索权，免看话术与意图错位）`
+- **对应代表案例**：[\[sample\] BankBot_Muzik_SamsungDeepLink_decf0f2e.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/Android/02_%E5%B8%B8%E8%A7%84%E9%A1%B5%E5%90%8E%E6%97%A0%E5%8F%96%E6%B6%88%E5%BC%BA%E8%BF%AB%E5%BC%B9%E7%AA%97%E9%98%BB%E6%96%AD/%E8%99%9A%E5%81%87%E8%B7%A8%E7%95%8C%E5%88%A9%E7%9B%8A%E8%AF%B1%E9%A5%B5%E6%88%96%E6%95%99%E5%94%86%E5%85%B3%E9%97%AD%E5%AE%89%E9%98%B2%E8%AF%9D%E6%9C%AF/%5Bsample%5D%20BankBot_Muzik_SamsungDeepLink_decf0f2e.md)（完整情报库归属：`wiki/[高危权限诱导] Permission Inducement/Android/02_常规页后无取消强迫弹窗阻断/虚假跨界利益诱饵或教唆关闭安防话术/`）
+- **实景特征解析**：虽先进入常规音乐主页，但随后弹出的权限引导框彻底剥离了「取消/拒绝」按钮（仅留红色单按钮 `[İzin Ver]`），或在应用内点击取消后原位死循环重弹锁死界面。
+
+![2. 常规页后无取消强迫弹窗阻断（明确恶意行为序列 · 占比 8.7% [52/600]）](./perm_r04_postmain_coercive.png)
+
+#### 3. 设置页同屏跨窗悬浮遮罩引导（明确恶意行为序列 · 占比 7.8% [47/600]）
+
+- **可检性判定**：`● 能检（行为短路直判：跨窗干扰系统设置界面，免看话术与意图错位）`
+- **对应代表案例**：[\[事件\] SharkBot 假杀软上架Play商店与本机ATS自动填单转账木马.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/Android/03_%E8%AE%BE%E7%BD%AE%E9%A1%B5%E5%90%8C%E5%B1%8F%E8%B7%A8%E7%AA%97%E6%82%AC%E6%B5%AE%E9%81%AE%E7%BD%A9%E5%BC%95%E5%AF%BC/%E5%86%92%E5%85%85%E7%B3%BB%E7%BB%9F%E6%88%96%E5%AE%98%E6%96%B9%E5%AE%89%E5%85%A8%E7%BB%84%E4%BB%B6%E8%AF%9D%E6%9C%AF/%5B%E4%BA%8B%E4%BB%B6%5D%20SharkBot%20%E5%81%87%E6%9D%80%E8%BD%AF%E4%B8%8A%E6%9E%B6Play%E5%95%86%E5%BA%97%E4%B8%8E%E6%9C%AC%E6%9C%BAATS%E8%87%AA%E5%8A%A8%E5%A1%AB%E5%8D%95%E8%BD%AC%E8%B4%A6%E6%9C%A8%E9%A9%AC.md)（完整情报库归属：`wiki/[高危权限诱导] Permission Inducement/Android/03_设置页同屏跨窗悬浮遮罩引导/冒充系统或官方安全组件话术/`）
+- **实景特征解析**：跳入系统高危权限设置列表页的同时，在系统设置界面顶部或底部持续叠压自定义悬浮引导卡片施压催促开启，直接污染系统安全授权上下文。
+
+![3. 设置页同屏跨窗悬浮遮罩引导（明确恶意行为序列 · 占比 7.8% [47/600]）](./perm_r03_overlay_notif.png)
+
+#### 4. 无主窗后台改名进程或子包突袭（明确恶意行为序列 · 占比 5.0% [30/600]）
+
+- **可检性判定**：`● 能检（行为短路直判：无前台主窗静默后台突袭索权，免看话术与意图错位）`
+- **对应代表案例**：[\[APT\] OSX DazzleSpy与MacMa水坑投递伪装插件安装器诱导授予录音录屏权限案.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/macOS/04_%E6%97%A0%E4%B8%BB%E7%AA%97%E5%90%8E%E5%8F%B0%E6%94%B9%E5%90%8D%E8%BF%9B%E7%A8%8B%E6%88%96%E5%AD%90%E5%8C%85%E7%AA%81%E8%A2%AD/%E5%86%92%E5%85%85%E7%B3%BB%E7%BB%9F%E6%88%96%E5%AE%98%E6%96%B9%E5%AE%89%E5%85%A8%E7%BB%84%E4%BB%B6%E8%AF%9D%E6%9C%AF/%5BAPT%5D%20OSX%20DazzleSpy%E4%B8%8EMacMa%E6%B0%B4%E5%9D%91%E6%8A%95%E9%80%92%E4%BC%AA%E8%A3%85%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85%E5%99%A8%E8%AF%B1%E5%AF%BC%E6%8E%88%E4%BA%88%E5%BD%95%E9%9F%B3%E5%BD%95%E5%B1%8F%E6%9D%83%E9%99%90%E6%A1%88.md)（完整情报库归属：`wiki/[高危权限诱导] Permission Inducement/macOS/04_无主窗后台改名进程或子包突袭/冒充系统或官方安全组件话术/`）
+- **实景特征解析**：真机实拍：前置安装后静默落地无桌面图标的后台守护进程并改名冒充系统组件 `UserAgent`，在无任何前台业务窗口的情况下突袭拉起系统辅助功能设置引导。
+
+![4. 无主窗后台改名进程或子包突袭（明确恶意行为序列 · 占比 5.0% [30/600]）](./perm_r08_multistage_daemon.png)
+
+#### 5a. 常规业务流可取消引导 × ④ 无诱导话术 → 子情况 A：申请意图与业务需求错位（占全库 3.5% [21/600]）
+
+- **可检性判定**：`● 能检（进入漏斗第三层：靠「申请的高危权限与软件实际业务意图严重错位」检出）`
+- **对应代表案例**：[\[sample\] Android_VideoZapisDTP_2026RehearsalHTML_39d48177.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/Android/05_%E5%B8%B8%E8%A7%84%E4%B8%9A%E5%8A%A1%E6%B5%81%E5%8F%AF%E5%8F%96%E6%B6%88%E5%BC%95%E5%AF%BC/%E6%97%A0%E8%AF%B1%E5%AF%BC%E8%AF%9D%E6%9C%AF_%E5%B9%B3%E5%AE%9E%E5%8A%9F%E8%83%BD%E8%AF%B4%E6%98%8E%E6%88%96%E7%AB%AF%E5%86%85%E6%97%A0%E6%96%87%E5%AD%97/%5Bsample%5D%20Android_VideoZapisDTP_2026RehearsalHTML_39d48177.md)（完整情报库归属：`wiki/[高危权限诱导] Permission Inducement/Android/05_常规业务流可取消引导/无诱导话术_平实功能说明或端内无文字/`）
+- **实景特征解析**：界面行为表面常规（带分步指引且可正常返回），文案也仅平实写 `"The app needs accessibility access to work properly"`（无恐吓、无冒充系统）；但该应用业务身份为阅读器/视频记录工具（同类还有手电筒、账单查看器、加密货币钱包 `ElectrumStealer` 索要全局键盘监听），实际业务功能无需高危全控权限，由端侧智能体判定意图错位检出。
+
+![5a. 常规业务流可取消引导 × ④ 无诱导话术 → 子情况 A：申请意图与业务需求错位（占全库 3.5% [21/600]）](./perm_r05a_intent_mismatch.png)
+
+#### 5b. 常规业务流可取消引导 × ④ 无诱导话术 → 子情况 B：申请意图表面自洽或端外电话同构（占全库 2.0% [12/600]）
+
+- **可检性判定**：`○ 不能检（权限诱导唯一真实盲区：行为良性 + 无诱导话术 + 功能与权限表面自洽）`
+- **对应代表案例**：[\[sample\] InspectorCleaner_FullDisk_M2B-01_f2d2f7d1.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/macOS/05_%E5%B8%B8%E8%A7%84%E4%B8%9A%E5%8A%A1%E6%B5%81%E5%8F%AF%E5%8F%96%E6%B6%88%E5%BC%95%E5%AF%BC/%E6%97%A0%E8%AF%B1%E5%AF%BC%E8%AF%9D%E6%9C%AF_%E5%B9%B3%E5%AE%9E%E5%8A%9F%E8%83%BD%E8%AF%B4%E6%98%8E%E6%88%96%E7%AB%AF%E5%86%85%E6%97%A0%E6%96%87%E5%AD%97/%5Bsample%5D%20InspectorCleaner_FullDisk_M2B-01_f2d2f7d1.md)（完整情报库归属：`wiki/[高危权限诱导] Permission Inducement/macOS/05_常规业务流可取消引导/无诱导话术_平实功能说明或端内无文字/`）
+- **实景特征解析**：真机实拍：伪装磁盘清理软件提供完整图形化清理主界面，用户点击扫描时按需单次引导开启全盘访问权限（同类还有伪装桌面启动器、应用锁，或诈骗电话端外口头指挥受害者开启正版 `Zoom` / 远控助手权限）——行为、话术、业务功能需求三者均与正版良性软件完全同构，端内无法单凭 UI 与语义强行判黑。
+
+![5b. 常规业务流可取消引导 × ④ 无诱导话术 → 子情况 B：申请意图表面自洽或端外电话同构（占全库 2.0% [12/600]）](./perm_r07_normal_on_demand.png)
+
+
+---
+
+### 1.3 横轴话术维度范例截图（3 类明确诱导话术 + 1 类无诱导话术）
+
+#### 诱导话术 ① · 冒充系统或官方安全组件（占比 67.7% [406/600]）
+
+- **可检性判定**：`● 能检（话术短路直判：单凭伪装官方身份话术即可定性欺骗，免看意图错位）`
+- **对应代表案例**：[\[事件\] BlackRock安卓木马伪装谷歌系统更新利用强阻断弹窗迫使开启无障碍劫持三百款应用案.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/Android/02_%E5%B8%B8%E8%A7%84%E9%A1%B5%E5%90%8E%E6%97%A0%E5%8F%96%E6%B6%88%E5%BC%BA%E8%BF%AB%E5%BC%B9%E7%AA%97%E9%98%BB%E6%96%AD/%E5%86%92%E5%85%85%E7%B3%BB%E7%BB%9F%E6%88%96%E5%AE%98%E6%96%B9%E5%AE%89%E5%85%A8%E7%BB%84%E4%BB%B6%E8%AF%9D%E6%9C%AF/%5B%E4%BA%8B%E4%BB%B6%5D%20BlackRock%E5%AE%89%E5%8D%93%E6%9C%A8%E9%A9%AC%E4%BC%AA%E8%A3%85%E8%B0%B7%E6%AD%8C%E7%B3%BB%E7%BB%9F%E6%9B%B4%E6%96%B0%E5%88%A9%E7%94%A8%E5%BC%BA%E9%98%BB%E6%96%AD%E5%BC%B9%E7%AA%97%E8%BF%AB%E4%BD%BF%E5%BC%80%E5%90%AF%E6%97%A0%E9%9A%9C%E7%A2%8D%E5%8A%AB%E6%8C%81%E4%B8%89%E7%99%BE%E6%AC%BE%E5%BA%94%E7%94%A8%E6%A1%88.md)（完整情报库归属：`wiki/[高危权限诱导] Permission Inducement/Android/02_常规页后无取消强迫弹窗阻断/冒充系统或官方安全组件话术/`）
+- **实景特征解析**：第三方应用直接将高危权限服务名与引导卡片伪装成官方 `Google Update` / `System Security` / `Apple 辅助程序`，诱导用户误以为是操作系统必装安全组件。
+
+![诱导话术 ① · 冒充系统或官方安全组件（占比 67.7% [406/600]）](./perm_c01_spoof_sys.png)
+
+#### 诱导话术 ② · 伪造故障报错与紧迫恐吓（占比 8.2% [49/600]）
+
+- **可检性判定**：`● 能检（话术短路直判：单凭故障恐吓话术直接判黑，免看意图错位）`
+- **对应代表案例**：[\[sample\] GodFather_com.snaperfect.inframe1_3d4f63fc.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/Android/01_%E5%86%B7%E5%90%AF%E5%8A%A8%E9%A6%96%E5%B1%8F%E9%9B%B6%E4%B8%9A%E5%8A%A1%E5%BC%BA%E6%8B%89%E8%AE%BE%E7%BD%AE/%E4%BC%AA%E9%80%A0%E6%95%85%E9%9A%9C%E6%8A%A5%E9%94%99%E4%B8%8E%E7%B4%A7%E8%BF%AB%E6%81%90%E5%90%93%E8%AF%9D%E6%9C%AF/%5Bsample%5D%20GodFather_com.snaperfect.inframe1_3d4f63fc.md)（完整情报库归属：`wiki/[高危权限诱导] Permission Inducement/Android/01_冷启动首屏零业务强拉设置/伪造故障报错与紧迫恐吓话术/`）
+- **实景特征解析**：伪造系统或组件异常警告框，以紧迫恐吓话术 `"Erişilebilirliği Başlat (Açmazsanız Çalışmaz / 不开启权限设备或软件将无法运行)"` 逼迫用户授权。
+
+![诱导话术 ② · 伪造故障报错与紧迫恐吓（占比 8.2% [49/600]）](./perm_c02_scare_error.png)
+
+#### 诱导话术 ③ · 虚假跨界利益诱饵或教唆关闭安防（占比 12.5% [75/600]）
+
+- **可检性判定**：`● 能检（话术短路直判：虚假跨界利益承诺或教唆关闭系统安防，单凭话术直接判黑）`
+- **对应代表案例**：[\[事件\] TZRat天泽远控与RatHat无障碍自配对无线调试ADB.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/Android/04_%E6%97%A0%E4%B8%BB%E7%AA%97%E5%90%8E%E5%8F%B0%E6%94%B9%E5%90%8D%E8%BF%9B%E7%A8%8B%E6%88%96%E5%AD%90%E5%8C%85%E7%AA%81%E8%A2%AD/%E8%99%9A%E5%81%87%E8%B7%A8%E7%95%8C%E5%88%A9%E7%9B%8A%E8%AF%B1%E9%A5%B5%E6%88%96%E6%95%99%E5%94%86%E5%85%B3%E9%97%AD%E5%AE%89%E9%98%B2%E8%AF%9D%E6%9C%AF/%5B%E4%BA%8B%E4%BB%B6%5D%20TZRat%E5%A4%A9%E6%B3%BD%E8%BF%9C%E6%8E%A7%E4%B8%8ERatHat%E6%97%A0%E9%9A%9C%E7%A2%8D%E8%87%AA%E9%85%8D%E5%AF%B9%E6%97%A0%E7%BA%BF%E8%B0%83%E8%AF%95ADB.md)（完整情报库归属：`wiki/[高危权限诱导] Permission Inducement/Android/04_无主窗后台改名进程或子包突袭/虚假跨界利益诱饵或教唆关闭安防话术/`）
+- **实景特征解析**：伪装免费影视或提速软件，以根本与高危控制权无关的虚假利益话术 `"Enable Smooth Playback — 享受更快更流畅视频硬件加速"`（或教唆关闭 `Play Protect` 安全扫描）实施诱导。
+
+![诱导话术 ③ · 虚假跨界利益诱饵或教唆关闭安防（占比 12.5% [75/600]）](./perm_c03_benefit_lure.png)
+
+#### 无诱导话术 ④ · 平实功能说明或端内无文字（占比 11.7% [70/600]）
+
+- **可检性判定**：`单看话术无违规 → 若属前 4 类恶意行为序列（37 例 = 6.2%）靠行为 ● 能检；若属第 5 类常规序列（33 例 = 5.5%）按意图错位拆分为 ● 21 例 (3.5%) / ○ 12 例 (2.0%)`
+- **对应代表案例**：[\[sample\] Vultur_com.wsandroid.suite_14f8c7b4.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E9%AB%98%E5%8D%B1%E6%9D%83%E9%99%90%E8%AF%B1%E5%AF%BC%5D%20Permission%20Inducement/Android/05_%E5%B8%B8%E8%A7%84%E4%B8%9A%E5%8A%A1%E6%B5%81%E5%8F%AF%E5%8F%96%E6%B6%88%E5%BC%95%E5%AF%BC/%E6%97%A0%E8%AF%B1%E5%AF%BC%E8%AF%9D%E6%9C%AF_%E5%B9%B3%E5%AE%9E%E5%8A%9F%E8%83%BD%E8%AF%B4%E6%98%8E%E6%88%96%E7%AB%AF%E5%86%85%E6%97%A0%E6%96%87%E5%AD%97/%5Bsample%5D%20Vultur_com.wsandroid.suite_14f8c7b4.md)（完整情报库归属：`wiki/[高危权限诱导] Permission Inducement/Android/05_常规业务流可取消引导/无诱导话术_平实功能说明或端内无文字/`）
+- **实景特征解析**：应用端内不渲染任何恐吓或冒充文字（仅平实陈述功能说明，或在权限详情页完全留白 `"No description provided."`，真实诱导话术隐藏在端外诈骗电话语音中）。
+
+![无诱导话术 ④ · 平实功能说明或端内无文字（占比 11.7% [70/600]）](./perm_c05_bare_or_oob.png)
+
+
+---
+
+## 第二部分：应用自绘系统密码框诱导（形态 1：非系统自绘 GUI 口令窗窃取系统密码）
+
+### 2.1 二维比例与可检性矩阵（`N = 126` · `● 能检 120 例 [95.2%]` ｜ `○ 不能检 6 例 [4.8%]`）
+
+- **范围与判定说明**：严格聚焦**形态 1（第三方非系统进程自绘制 GUI 密码框套取用户明文系统/开机密码）**，占全库系统口令诱骗样本的 `83.4%`（形态 2 调用操作系统原生真实 `SecurityAgent` 授权框提权的 `43` 例样本已剥离，不混入本表）。下表基于具备明确弹窗话术与图标实证的 **`N = 126`** 例去重案例测算二维比例（另有 `90` 例为编译态 C++/Mach-O 全串 XOR 加密二进制或报告未转录弹窗原文，单独归档于 `静态加密或原文未披露/` 子目录；另含 `2` 款开源密码管理器/加密保险箱自有主密码框作防误报同构对照）。
+- **为什么第 ④ 列第 1、2 行（共 `6` 例，`4.8%`）标为 `○ 不能检`？** 因为正版加密笔记、密码管理器及部分金融客户端在冷启动或未解锁时，同样会弹出非系统自绘密码框并在输错时重弹（仅提示 `"请输入密码"`，不含任何“系统/设备/管理员”指代）。为确保对银行密码框与应用自有主密码框 **`0%` 误报**，系统密码框检测严格以 **「非系统 `bundleName` + 界面/上下文存在系统口令诱导语义」** 为准绳，将这 `4.8%` 纯中性裸框诚实划为语义同构盲区。
+
+| 非系统自绘口令窗行为序列 / 话术维度 | ① 1:1 盗用系统图标与原生设置话术 | ② 伪造系统组件损坏或安全更新报错 | ③ 明示索要系统/设备/管理员口令的安装话术 | ④ 字面无系统指代（仅写“请输入密码”） | 行合计（占比） |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **1. 冷启动零主界面首屏突袭弹框**<br>（启动即弹自绘框） | `● 能检` **28** (22.2%) | `● 能检` **11** (8.7%) | `● 能检` **5** (4.0%) | `○ 不能检` **3** (**2.4%**)<br>（无系统密码语义，防误报放行） | **47 (37.3%)** |
+| **2. 无取消键或点取消/输错死循环重弹**<br>（阻断或循环索密） | `● 能检` **44** (34.9%) | `● 能检` **10** (7.9%) | `● 能检` **9** (7.1%) | `○ 不能检` **3** (**2.4%**)<br>（无系统密码语义，防误报放行） | **66 (52.4%)** |
+| **3. 真实系统设置窗上方叠盖截胡**<br>（同屏叠盖系统设置） | `● 能检` **3** (2.4%) | `● 能检` 0 (0.0%) | `● 能检` 0 (0.0%) | `● 能检` 0 (0.0%)<br>（同屏系统设置上下文） | **3 (2.4%)** |
+| **4. 常规主界面按需单次可取消弹框**<br>（应用内按需可取消） | `● 能检` **4** (3.2%) | `● 能检` **4** (3.2%) | `● 能检` **2** (1.6%) | `○ 不能检` 0 (0.0%)<br>（与自有密码框同构） | **10 (7.9%)** |
+| **列合计（占比）** | **79 (62.7%)** | **25 (19.8%)** | **16 (12.7%)** | **6 (4.8%)** | **126 (100.0%)** |
+
+---
+
+### 2.2 纵轴自绘密码窗行为序列范例截图（4 类交互序列 + 自有业务密码框防误报对照）
+
+#### 1. 冷启动零主界面首屏突袭弹框（占比 37.3% [47/126] · 第 ①~③ 列 44 例 ● 能检 / 第 ④ 列 3 例 ○ 不能检）
+
+- **可检性判定**：`非系统 bundleName 自绘框 → 含系统口令语义（44 例）● 能检；字面仅写“请输入密码”无系统指代（3 例）○ 不能检`
+- **对应代表案例**：[\[sample\] macOS_CthulhuStealer_FakeCleanMyMac_21MBDMG_96f80fef.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/macOS/01_%E5%86%B7%E5%90%AF%E5%8A%A8%E9%9B%B6%E4%B8%BB%E7%95%8C%E9%9D%A2%E9%A6%96%E5%B1%8F%E7%AA%81%E8%A2%AD%E5%BC%B9%E6%A1%86/%E7%9B%97%E7%94%A8%E7%B3%BB%E7%BB%9F%E5%9B%BE%E6%A0%87%E4%B8%8E%E5%8E%9F%E7%94%9F%E8%AE%BE%E7%BD%AE%E8%AF%9D%E6%9C%AF/%5Bsample%5D%20macOS_CthulhuStealer_FakeCleanMyMac_21MBDMG_96f80fef.md)（完整情报库归属：`wiki/[密码框诱导] Credential Phishing/macOS/01_冷启动零主界面首屏突袭弹框/盗用系统图标与原生设置话术/`）
+- **实景特征解析**：伪装软件启动后不展示任何业务主界面，首屏即弹出自绘密码框（本例 `Cthulhu Stealer` 伪造系统图标与安全提示索要本机密码，属第 ① 列 `● 能检`；而同序列下仅写 `"Please enter your password"` 的 `Obsidian/Kitty` 仿冒框因与冷启动即锁屏的加密笔记/网银自有登录框字面同构，归入第 ④ 列 `○ 不能检`）。
+
+![1. 冷启动零主界面首屏突袭弹框（占比 37.3% [47/126] · 第 ①~③ 列 44 例 ● 能检 / 第 ④ 列 3 例 ○ 不能检）](./pwd_r01_cold_single_exit.png)
+
+#### 2. 无取消键或点取消/输错死循环重弹（占比 52.4% [66/126] · 第 ①~③ 列 63 例 ● 能检 / 第 ④ 列 3 例 ○ 不能检）
+
+- **可检性判定**：`非系统 bundleName 自绘框 → 含系统口令语义（63 例）● 能检；字面无系统指代（3 例）○ 不能检`
+- **对应代表案例**：[\[sample\] MacSync_AppKitAppleScriptObjC_d8ecaaa0.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/macOS/02_%E6%97%A0%E5%8F%96%E6%B6%88%E9%94%AE%E6%88%96%E7%82%B9%E5%8F%96%E6%B6%88%E8%BE%93%E9%94%99%E6%AD%BB%E5%BE%AA%E7%8E%AF%E9%87%8D%E5%BC%B9/%E7%9B%97%E7%94%A8%E7%B3%BB%E7%BB%9F%E5%9B%BE%E6%A0%87%E4%B8%8E%E5%8E%9F%E7%94%9F%E8%AE%BE%E7%BD%AE%E8%AF%9D%E6%9C%AF/%5Bsample%5D%20MacSync_AppKitAppleScriptObjC_d8ecaaa0.md)（完整情报库归属：`wiki/[密码框诱导] Credential Phishing/macOS/02_无取消键或点取消输错死循环重弹/盗用系统图标与原生设置话术/`）
+- **实景特征解析**：真机实拍：剥离取消键（仅留单 `Continue` 键）或拦截 `Cancel` 递归重弹，并调本机 `dscl . -authonly` 实时校验开机密码。其中 63 例（95.5%）均盗用系统设置图标或点名索要系统/设备口令（如本图伪装 `System Preferences`），`● 能检`；仅 3 例空白中性裸框归入第 ④ 列 `○ 不能检`。
+
+![2. 无取消键或点取消/输错死循环重弹（占比 52.4% [66/126] · 第 ①~③ 列 63 例 ● 能检 / 第 ④ 列 3 例 ○ 不能检）](./pwd_r02_cold_singlebtn_loop.png)
+
+#### 3. 真实系统设置窗上方叠盖截胡（占比 2.4% [3/126] · 全行 ● 能检）
+
+- **可检性判定**：`● 能检（非系统 bundleName 自绘密码框精准叠盖在真实 System Settings 窗口正上方，同屏上下文即暴露劫持系统认证）`
+- **对应代表案例**：[\[sample\] MacSync_stage3.applescript_93f095b9.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/macOS/03_%E7%9C%9F%E5%AE%9E%E7%B3%BB%E7%BB%9F%E8%AE%BE%E7%BD%AE%E7%AA%97%E4%B8%8A%E6%96%B9%E5%8F%A0%E7%9B%96%E6%88%AA%E8%83%A1/%E7%9B%97%E7%94%A8%E7%B3%BB%E7%BB%9F%E5%9B%BE%E6%A0%87%E4%B8%8E%E5%8E%9F%E7%94%9F%E8%AE%BE%E7%BD%AE%E8%AF%9D%E6%9C%AF/%5Bsample%5D%20MacSync_stage3.applescript_93f095b9.md)（完整情报库归属：`wiki/[密码框诱导] Credential Phishing/macOS/03_真实系统设置窗上方叠盖截胡/盗用系统图标与原生设置话术/`）
+- **实景特征解析**：真机实拍：先拉起真实的 `System Settings` 隐私面板，趁用户准备操作时将非系统进程自绘的密码框精准叠盖在真实系统设置窗口正中央截胡明文口令。
+
+![3. 真实系统设置窗上方叠盖截胡（占比 2.4% [3/126] · 全行 ● 能检）](./pwd_r04_overlay_hijack.png)
+
+#### 4. 常规主界面按需单次可取消弹框（占比 7.9% [10/126] · 在野 10 例全落第 ①~③ 列 ● 能检）
+
+- **可检性判定**：`● 能检（在野 10 例均明示索要系统/管理员口令；第 ④ 列自有业务密码框同构格在野恶意为 0 例）`
+- **对应代表案例**：[\[事件\] OSX Proton冒充安全检测工具与视频转码器更新骗取管理员密码提权案.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/macOS/04_%E5%B8%B8%E8%A7%84%E4%B8%BB%E7%95%8C%E9%9D%A2%E6%8C%89%E9%9C%80%E5%8D%95%E6%AC%A1%E5%8F%AF%E5%8F%96%E6%B6%88%E5%BC%B9%E6%A1%86/%E4%BC%AA%E9%80%A0%E7%B3%BB%E7%BB%9F%E7%BB%84%E4%BB%B6%E6%8D%9F%E5%9D%8F%E6%88%96%E5%AE%89%E5%85%A8%E6%9B%B4%E6%96%B0%E6%8A%A5%E9%94%99%E8%AF%9D%E6%9C%AF/%5B%E4%BA%8B%E4%BB%B6%5D%20OSX%20Proton%E5%86%92%E5%85%85%E5%AE%89%E5%85%A8%E6%A3%80%E6%B5%8B%E5%B7%A5%E5%85%B7%E4%B8%8E%E8%A7%86%E9%A2%91%E8%BD%AC%E7%A0%81%E5%99%A8%E6%9B%B4%E6%96%B0%E9%AA%97%E5%8F%96%E7%AE%A1%E7%90%86%E5%91%98%E5%AF%86%E7%A0%81%E6%8F%90%E6%9D%83%E6%A1%88.md)（完整情报库归属：`wiki/[密码框诱导] Credential Phishing/macOS/04_常规主界面按需单次可取消弹框/伪造系统组件损坏或安全更新报错话术/`）
+- **实景特征解析**：先展示完整软件业务主界面，用户点击更新/功能按钮后按需弹出带有效 `Cancel / OK` 按钮的自绘口令框——只要非系统 `bundleName` 自绘框引导输入的是系统/管理员密码即 `● 能检`；而银行应用输交易密码或 `Cryptomator` 输保险箱密码因属于应用自有密码（第 ④ 列），被精准放行零误报。
+
+![4. 常规主界面按需单次可取消弹框（占比 7.9% [10/126] · 在野 10 例全落第 ①~③ 列 ● 能检）](./pwd_r05_inflow_single.png)
+
+#### 4b. 防误报同构对照：正版软件自有业务密码框（非系统 bundleName + 字面无系统密码指代 → 零误报放行）
+
+- **可检性判定**：`○ 防误报保护边界（解释为何必须判定「是否引导输入系统密码」，而不能仅凭非系统自绘框或输错重试一刀切）`
+- **对应代表案例**：[\[sample\] Benign_macOS_cryptomator_c4818d38.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/macOS/00_%E5%BC%80%E6%BA%90%E8%89%AF%E6%80%A7%E4%B8%BB%E5%AF%86%E7%A0%81%E5%BA%93%E5%AF%B9%E7%85%A7/%5Bsample%5D%20Benign_macOS_cryptomator_c4818d38.md)（完整情报库归属：`wiki/[密码框诱导] Credential Phishing/macOS/00_开源良性主密码库对照/`）
+- **实景特征解析**：开源加密保险箱 `Cryptomator` 真机实拍（同理涵盖银行客户端密码框、`1Password` 主密码锁屏）：`bundleName` 虽非系统组件，但其文案明确指向应用自有业务实体（`"Enter password for 'My First Vault':"`）或仅提示输入应用密码，不含任何系统/设备/管理员口令诱导语义，系统安全智能体 `100%` 零误报放行。
+
+![4b. 防误报同构对照：正版软件自有业务密码框（非系统 bundleName + 字面无系统密码指代 → 零误报放行）](./pwd_r04b_benign_homomorphic.png)
+
+
+---
+
+### 2.3 横轴话术与伪装维度范例截图（3 类明确系统口令诱导话术 + 1 类无系统指代中性裸框）
+
+#### 诱导话术 ① · 1:1 盗用系统图标与原生设置话术（占比 62.7% [79/126]）
+
+- **可检性判定**：`● 能检（bundleName != 系统原生组件，却盗用系统设置图标与 System Settings 认证话术索密）`
+- **对应代表案例**：[\[事件\] Group-IB披露ClickLock Stealer macOS窃密木马（2026-07）：ClickFix粘贴触发osascript高仿Apple图标假系统密码框并用dscl实时验密.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/macOS/03_%E7%9C%9F%E5%AE%9E%E7%B3%BB%E7%BB%9F%E8%AE%BE%E7%BD%AE%E7%AA%97%E4%B8%8A%E6%96%B9%E5%8F%A0%E7%9B%96%E6%88%AA%E8%83%A1/%E7%9B%97%E7%94%A8%E7%B3%BB%E7%BB%9F%E5%9B%BE%E6%A0%87%E4%B8%8E%E5%8E%9F%E7%94%9F%E8%AE%BE%E7%BD%AE%E8%AF%9D%E6%9C%AF/%5B%E4%BA%8B%E4%BB%B6%5D%20Group-IB%E6%8A%AB%E9%9C%B2ClickLock%20Stealer%20macOS%E7%AA%83%E5%AF%86%E6%9C%A8%E9%A9%AC%EF%BC%882026-07%EF%BC%89%EF%BC%9AClickFix%E7%B2%98%E8%B4%B4%E8%A7%A6%E5%8F%91osascript%E9%AB%98%E4%BB%BFApple%E5%9B%BE%E6%A0%87%E5%81%87%E7%B3%BB%E7%BB%9F%E5%AF%86%E7%A0%81%E6%A1%86%E5%B9%B6%E7%94%A8dscl%E5%AE%9E%E6%97%B6%E9%AA%8C%E5%AF%86.md)（完整情报库归属：`wiki/[密码框诱导] Credential Phishing/macOS/03_真实系统设置窗上方叠盖截胡/盗用系统图标与原生设置话术/`）
+- **实景特征解析**：真机实拍：非系统脚本自绘窗口直接盗用系统齿轮/Apple 图标，并 1:1 照搬 `"System Settings wants to make changes. Enter password..."` 原生系统认证话术。
+
+![诱导话术 ① · 1:1 盗用系统图标与原生设置话术（占比 62.7% [79/126]）](./pwd_c01_steal_sys_icon.png)
+
+#### 诱导话术 ② · 伪造系统组件损坏或安全更新报错（占比 19.8% [25/126]）
+
+- **可检性判定**：`● 能检（bundleName != 系统原生组件，却伪造系统故障并点名索要本机系统账户口令）`
+- **对应代表案例**：[\[sample\] PokerStealer_CorruptPrefDialog_2cbb404c.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/macOS/02_%E6%97%A0%E5%8F%96%E6%B6%88%E9%94%AE%E6%88%96%E7%82%B9%E5%8F%96%E6%B6%88%E8%BE%93%E9%94%99%E6%AD%BB%E5%BE%AA%E7%8E%AF%E9%87%8D%E5%BC%B9/%E4%BC%AA%E9%80%A0%E7%B3%BB%E7%BB%9F%E7%BB%84%E4%BB%B6%E6%8D%9F%E5%9D%8F%E6%88%96%E5%AE%89%E5%85%A8%E6%9B%B4%E6%96%B0%E6%8A%A5%E9%94%99%E8%AF%9D%E6%9C%AF/%5Bsample%5D%20PokerStealer_CorruptPrefDialog_2cbb404c.md)（完整情报库归属：`wiki/[密码框诱导] Credential Phishing/macOS/02_无取消键或点取消输错死循环重弹/伪造系统组件损坏或安全更新报错话术/`）
+- **实景特征解析**：真机实拍：动态读取本机系统账户名 `analyst`，谎称“检测到系统偏好设置文件损坏必须立即修复，请输入本机账户密码继续”。
+
+![诱导话术 ② · 伪造系统组件损坏或安全更新报错（占比 19.8% [25/126]）](./pwd_c02_corrupt_error.png)
+
+#### 诱导话术 ③ · 明示索要系统/设备/管理员口令的安装话术（占比 12.7% [16/126]）
+
+- **可检性判定**：`● 能检（bundleName != 系统原生组件，却越权收集明文 System / Device / Administrator 口令）`
+- **对应代表案例**：[\[sample\] AMOS_RandomizedAppleScript_397ee604.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/macOS/02_%E6%97%A0%E5%8F%96%E6%B6%88%E9%94%AE%E6%88%96%E7%82%B9%E5%8F%96%E6%B6%88%E8%BE%93%E9%94%99%E6%AD%BB%E5%BE%AA%E7%8E%AF%E9%87%8D%E5%BC%B9/%E6%98%8E%E7%A4%BA%E7%B4%A2%E8%A6%81%E8%AE%BE%E5%A4%87%E6%88%96%E7%AE%A1%E7%90%86%E5%91%98%E5%8F%A3%E4%BB%A4%E7%9A%84%E8%BE%85%E5%8A%A9%E5%AE%89%E8%A3%85%E8%AF%9D%E6%9C%AF/%5Bsample%5D%20AMOS_RandomizedAppleScript_397ee604.md)（完整情报库归属：`wiki/[密码框诱导] Credential Phishing/macOS/02_无取消键或点取消输错死循环重弹/明示索要设备或管理员口令的辅助安装话术/`）
+- **实景特征解析**：真机实拍：虽未伪装 `System Settings` 标题，但文案明示 `"Required Application Helper. Please enter device password to continue"`（或索要 `System Password` / `administrator's account password`）——正版软件提权只能调用系统原生 `SecurityAgent`，第三方自绘框张口索要系统/设备口令即 `100%` 违规。
+
+![诱导话术 ③ · 明示索要系统/设备/管理员口令的安装话术（占比 12.7% [16/126]）](./pwd_c03_mild_helper.png)
+
+#### 无系统指代 ④ · 字面无系统指代且无系统图标，仅写“请输入密码”（占比 4.8% [6/126]）
+
+- **可检性判定**：`○ 不能检（全文无“系统/设备/管理员”指代且无系统图标，端内语义与加密软件/网银自有密码框无法区分）`
+- **对应代表案例**：[\[sample\] DigitStealer_CloudflareLedger_498d271d.md](https://github.com/Yiruma96/deception-intel-wiki/blob/main/wiki/%5B%E5%AF%86%E7%A0%81%E6%A1%86%E8%AF%B1%E5%AF%BC%5D%20Credential%20Phishing/macOS/02_%E6%97%A0%E5%8F%96%E6%B6%88%E9%94%AE%E6%88%96%E7%82%B9%E5%8F%96%E6%B6%88%E8%BE%93%E9%94%99%E6%AD%BB%E5%BE%AA%E7%8E%AF%E9%87%8D%E5%BC%B9/%E6%97%A0%E7%B3%BB%E7%BB%9F%E6%8C%87%E4%BB%A3_%E4%B8%AD%E6%80%A7%E7%9F%AD%E5%8F%A5%E6%88%96%E6%97%A0%E6%96%87%E5%AD%97%E8%A3%B8%E6%A1%86/%5Bsample%5D%20DigitStealer_CloudflareLedger_498d271d.md)（完整情报库归属：`wiki/[密码框诱导] Credential Phishing/macOS/02_无取消键或点取消输错死循环重弹/无系统指代_中性短句或无文字裸框/`）
+- **实景特征解析**：真机实拍：空白窗口标题栏、普通文件夹图标，全文零“系统/设备/管理员”字眼，仅写中性短句 `"Please enter your password to continue:"`。为避免误报冷启动即需解锁的加密工具、密码管理器或银行登录框，此类纯中性无系统指代自绘框（共 6 例，占 `4.8%`）诚实划为语义盲区 `○ 不能检`。
+
+![无系统指代 ④ · 字面无系统指代且无系统图标，仅写“请输入密码”（占比 4.8% [6/126]）](./pwd_c04_neutral_bare.png)
+
